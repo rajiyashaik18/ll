@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It’s Always You 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(180deg, #fdeff4, #eef4ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+  }
+
+  .hearts span {
+    position:fixed;
+    bottom:-20px;
+    font-size:16px;
+    animation:floatUp linear infinite;
+    opacity:0.7;
+  }
+  @keyframes floatUp {
+    from {transform:translateY(0);opacity:1;}
+    to {transform:translateY(-120vh);opacity:0;}
+  }
+
+  .container {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    width:95%;
+    max-width:400px;
+    border-radius:28px;
+    padding:28px 22px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.12);
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .panda {
+    font-size:90px;
+    display:inline-block;
+    animation:breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0% {transform:scale(1);}
+    50% {transform:scale(1.05);}
+    100% {transform:scale(1);}
+  }
+
+  .intro {margin-top:14px; font-size:18px; font-weight:500; color:#444;}
+  .btn {margin-top:22px; padding:14px 26px; background:linear-gradient(135deg,#ff6f91,#ff9671); border:none; color:white; border-radius:24px; font-size:16px; cursor:pointer; box-shadow:0 10px 25px rgba(255,111,145,0.45); transition: transform 0.2s ease;}
+  .btn:hover {transform:translateY(-2px);}
+
+  /* Letter */
+  .letter {display:block; text-align:left; margin-top:22px; font-size:16px; line-height:1.8; color:#333; max-height:300px; overflow-y:auto;}
+  .letter p {margin-bottom:14px;}
+
+  /* Hug Screen */
+  #screen3 {display:none; position:relative; height:300px; margin-top:20px;}
+  .panda-emoji {
+    font-size:90px;
+    position:absolute;
+    bottom:40px;
+    transition: all 1.2s ease-in-out;
+  }
+  .hug-text {margin-top:200px; font-size:20px; font-weight:600; color:#ff6f91;}
+
+  @media screen and (max-width:420px) {
+    .container{padding:22px 16px;}
+    .panda{font-size:78px;}
+    .intro{font-size:17px;}
+    .letter{font-size:15px; max-height:200px;}
+    .hug-text{font-size:18px;}
+    .panda-emoji{font-size:70px;}
+  }
+</style>
+</head>
+<body>
+<div class="hearts"></div>
+<div class="container">
+  <!-- Screen 1 -->
+  <div id="screen1">
+    <div class="panda">🐼</div>
+    <div class="intro">Nanna, I have a surprise 😘</div>
+    <button class="btn" id="startBtn">Click me 🤍</button>
+    <div class="countdown" id="timerText">Wait 10 seconds...</div>
+  </div>
+
+  <!-- Screen 2: Letter -->
+  <div id="screen2" style="display:none;">
+    <div class="letter">
+      <p><strong>Hey Nanna 🤍,</strong></p>
+      <p>So… we met online. Still funny kada? Out of all people, in all apps, in all timelines — <strong>you</strong> somehow found me.</p>
+      <p>Four years later, here we are. Still us in some strange way. Still caring. Still silently worrying about each other. Still pretending we’re okay 😅</p>
+      <p>We fought like experts. Sometimes for reasons, sometimes for absolutely useless ones. But no matter how loud things got, I never doubted one thing — <strong>you were always my person.</strong></p>
+      <p>My favourite memories are the soft, silly ones — building imaginary beach houses 🏝️, talking about futures we called jokes, laughing five minutes after saying “I’m done”.</p>
+      <p>Life didn’t really ask us what we wanted. Family pressure changed the story. But love doesn’t vanish just because plans do.</p>
+      <p>This letter isn’t to make you sad. It’s to remind you — what we had was warm, real, and beautiful. And that matters.</p>
+      <p>Thank you for choosing me every single day for four years.
+Thank you for the late-night talks, the silly dreams, the beach houses that still live in my mind.
+Thank you for loving me in the best way you knew how.
+
+If this is where our paths pause or part, please remember this —
+What we had was real. And real love never becomes nothing.
+
+This New Year, wherever life takes you, I wish you peace, strength, and a happiness that feels gentle.
+And somewhere in this world, a part of my heart will always whisper your name… softly… lovingly.</p>
+      <p>Even now, if someone asks me what love feels like… my mind still answers with <strong>you</strong>.</p>
+      <p><strong>Happy New Year, Nanna 🤍</strong><br>Wherever life takes you, I hope it’s gentle with you.</p>
+      <p>— Always, me</p>
+    </div>
+    <button class="btn" id="nextBtn">Next 💕</button>
+  </div>
+
+  <!-- Screen 3: Hug -->
+  <div id="screen3">
+    <div class="panda-emoji" id="male" style="left:0;">🐼</div>
+    <div class="panda-emoji" id="female" style="right:0;">🐼</div>
+    <div class="hug-text">You will be in my heart forever 💖</div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_6a3b01c9a6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Timer and letter
+let timer = 10;
+const startBtn = document.getElementById('startBtn');
+const timerText = document.getElementById('timerText');
+const bgMusic = document.getElementById('bgMusic');
+
+startBtn.addEventListener('click', () => {
+  startBtn.disabled = true;
+  bgMusic.play();
+  const interval = setInterval(() => {
+    timer--;
+    timerText.innerText = `Wait ${timer} seconds...`;
+    if (timer <= 0) {
+      clearInterval(interval);
+      document.getElementById('screen1').style.display='none';
+      document.getElementById('screen2').style.display='block';
+    }
+  }, 1000);
+});
+
+// Next button to hug
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  document.getElementById('screen2').style.display='none';
+  document.getElementById('screen3').style.display='block';
+
+  // Hug animation
+  const male = document.getElementById('male');
+  const female = document.getElementById('female');
+  male.style.left='120px';
+  female.style.right='120px';
+  setTimeout(()=>{
+    male.style.transform='scale(1.1)';
+    female.style.transform='scale(1.1)';
+    setTimeout(()=>{
+      male.style.transform='scale(1)';
+      female.style.transform='scale(1)';
+    },800);
+  },1200);
+});
+
+// Hearts animation
+function hearts(){
+  const wrap=document.querySelector('.hearts');
+  setInterval(()=>{
+    const h=document.createElement('span');
+    h.innerText='🤍';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=6+Math.random()*6+'s';
+    wrap.appendChild(h);
+    setTimeout(()=>h.remove(),12000);
+  },700);
+}
+hearts();
+</script>
+</body>
+</html>
